@@ -1,0 +1,24 @@
+
+name: Publish Billing Source ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish-source:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Upload source ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: SiddhaTronics-Billing-V2.5.0-Source
+          path: SiddhaTronics_Billing_V2.5.0_TV_BLACKOUT_ESC_FIXED_SOURCE.zip
+          if-no-files-found: error
+          retention-days: 7
