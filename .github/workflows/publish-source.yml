@@ -10,15 +10,19 @@ permissions:
 jobs:
   publish-source:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Download the actual release ZIP
+        run: |
+          curl -fL --retry 5 --retry-all-errors \
+            -o SiddhaTronics_Billing_V2.5.0_SOURCE.zip \
+            "https://github.com/siddhatronics/siddhatronics-jewell-billing/releases/download/2.0.0/SiddhaTronics_Billing_V2.5.0_SOURCE.zip"
 
-      - name: Upload source ZIP
+          ls -lh SiddhaTronics_Billing_V2.5.0_SOURCE.zip
+          test "$(stat -c%s SiddhaTronics_Billing_V2.5.0_SOURCE.zip)" -gt 300000000
+
+      - name: Upload actual source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: SiddhaTronics_Billing_V2.5.0_SOURCE.zip
-          path: /releases/download/2.0.0/SiddhaTronics_Billing_V2.5.0_SOURCE.zip
-          if-no-files-found: error
+          name: SiddhaTronics-Billing-V2.5.0-CORRECT-SOURCE
+          path: SiddhaTronics_Billing_V2.5.0_SOURCE.zip
           retention-days: 7
